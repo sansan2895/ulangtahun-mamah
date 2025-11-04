@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selamat Ulang Tahun Mamah 🎂</title>
+  <style>
+    body {
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      background: linear-gradient(135deg, #ffb6c1, #ffd700, #87cefa);
+      background-size: 400% 400%;
+      animation: gradientMove 10s ease infinite;
+      text-align: center;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    h1 {
+      font-size: 2.5em;
+      color: #fff;
+      text-shadow: 3px 3px 6px #000;
+      margin-top: 50px;
+    }
+    h2 {
+      color: #fff;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 5px #000;
+    }
+    .cake {
+      position: relative;
+      width: 150px;
+      height: 100px;
+      background: #ff69b4;
+      border-radius: 10px;
+      margin: 30px auto;
+      box-shadow: 0 10px 0 #ff1493;
+    }
+    .cake::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 20px;
+      background: #fffacd;
+      border-radius: 10px 10px 0 0;
+    }
+    .candle {
+      width: 10px;
+      height: 40px;
+      background: #fff;
+      margin: -30px auto 0;
+      border-radius: 3px;
+      position: relative;
+    }
+    .flame {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      width: 14px;
+      height: 14px;
+      background: radial-gradient(ellipse at center, #ff0, #ff4500);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      animation: flicker 0.3s infinite;
+    }
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1); opacity: 1; }
+      50% { transform: translateX(-50%) scale(1.2); opacity: 0.7; }
+      100% { transform: translateX(-50%) scale(1); opacity: 1; }
+    }
+    button {
+      background-color: #fff;
+      color: #ff1493;
+      font-size: 1.2em;
+      padding: 10px 25px;
+      border: 2px solid #ff69b4;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #ff69b4;
+      color: #fff;
+    }
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      width: 60px;
+      height: 80px;
+      background-color: #ff69b4;
+      border-radius: 50%;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-250px); }
+      100% { transform: translateY(0); }
+    }
+    footer {
+      color: white;
+      margin-top: 50px;
+      font-size: 1.1em;
+      text-shadow: 1px 1px 3px #000;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 Selamat Ulang Tahun, Mamah! 🎂</h1>
+  <h2>Semoga sehat, bahagia, dan selalu tersenyum setiap hari 💖</h2>
+
+  <div class="cake">
+    <div class="candle">
+      <div class="flame"></div>
+    </div>
+  </div>
+
+  <button onclick="showSurprise()">Klik untuk Kejutan 🎁</button>
+
+  <audio id="birthdaySong" src="https://www2.cs.uic.edu/~i101/SoundFiles/HappyBirthday.mp3"></audio>
+
+  <footer>❤️ Dari anakmu yang paling lucu 😘</footer>
+
+  <script>
+    function showSurprise() {
+      const audio = document.getElementById('birthdaySong');
+      audio.play();
+
+      for (let i = 0; i < 10; i++) {
+        let balloon = document.createElement('div');
+        balloon.classList.add('balloon');
+        balloon.style.left = Math.random() * window.innerWidth + 'px';
+        balloon.style.backgroundColor = randomColor();
+        balloon.style.animationDelay = (Math.random() * 3) + 's';
+        document.body.appendChild(balloon);
+        setTimeout(() => balloon.remove(), 7000);
+      }
+
+      alert('🎈 Selamat Ulang Tahun Mamah! Semoga panjang umur dan selalu bahagia! 💐');
+    }
+
+    function randomColor() {
+      const colors = ['#ff69b4', '#87cefa', '#ffb6c1', '#ffff66', '#ffa07a'];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+  </script>
+</body>
+</html>
